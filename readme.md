@@ -94,6 +94,7 @@ These are problems I actually ran into while building this, and how I fixed them
 - **The page wouldn't load on my phone** — I had to make sure my phone was on the same Wi-Fi, add `/index` to the end of the URL, and run Flask with `host='0.0.0.0'`. When `picarx1.local` didn't work I used the Pi's IP from `hostname -I` instead.
 
 ### LLM_test.py (voice assistant)
+- **Speaker not working** - run these command "cd ~/robot-hat" then "sudo bash i2samp.sh" 
 - **No sound from the speaker** — the speaker is on card 1, but the program was playing to the default (HDMI). Adding `-a plughw:1,0` to the mpg123 command fixed it. Also I had to make sure I actually installed the audio stuff (`i2samp.sh`) and reboot.
 - **The Pi couldn't find the mic** — `arecord -l` showed nothing at first because I hadn't plugged it in. Once plugged in it showed up as its own card (card 2).
 - **The robot said "star star Russia"** — Gemini writes answers in Markdown (`**bold**`), and the text-to-speech read the stars out loud. I stripped the `*` out of the answer before speaking it.
